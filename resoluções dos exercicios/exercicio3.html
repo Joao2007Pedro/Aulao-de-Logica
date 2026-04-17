@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercicio 4</title>
+</head>
+<body>
+    <script>
+    // EXERCÍCIO 3: Encontrar pares de botas
+    // Este programa procura por pares de botas que:
+    // 1. Têm o mesmo tamanho
+    // 2. Têm lados diferentes (uma esquerda e uma direita)
+    // O programa conta quantos pares completos podem ser formados
+
+    // Lê a quantidade de botas que o usuário quer inserir
+    let n = Number(prompt("Quantidade de botas:"));
+
+    // Inicializa um array para armazenar as botas
+    let botas = [];
+
+    // Loop: Lê os dados de cada bota
+    for (let i = 0; i < n; i++) {
+      // Lê o tamanho da bota
+      let tamanho = Number(prompt("Digite o tamanho:"));
+      // Lê o lado da bota (E para esquerda, D para direita)
+      let lado = prompt("Digite o lado (E ou D):");
+
+      // Adiciona um objeto à array com as propriedades da bota
+      botas.push({
+        tamanho: tamanho,  // Tamanho da bota
+        lado: lado,        // Lado (E ou D)
+        usada: false       // Flag para indicar se a bota já foi pareada
+      });
+    }
+
+    // Inicializa o contador de pares formados
+    let pares = 0;
+
+    // Primeiro loop: Percorre cada bota
+    for (let i = 0; i < botas.length; i++) {
+      // Se a bota já foi usada em um par, pula para a próxima
+      if (botas[i].usada) continue;
+
+      // Segundo loop: Procura uma bota compatível entre as restantes
+      for (let j = i + 1; j < botas.length; j++) {
+        // Se a bota j já foi usada, pula para a próxima
+        if (botas[j].usada) continue;
+
+        // Verifica se:
+        // 1. As duas botas têm o mesmo tamanho
+        // 2. As duas botas têm lados diferentes (uma é E e outra é D)
+        if (
+          botas[i].tamanho === botas[j].tamanho &&
+          botas[i].lado !== botas[j].lado
+        ) {
+          // Se encontrou um par compatível:
+          pares++;                      // Incrementa o contador de pares
+          botas[i].usada = true;        // Marca a bota i como usada
+          botas[j].usada = true;        // Marca a bota j como usada
+          break;                        // Interrompe o loop interno e passa para a próxima bota
+        }
+      }
+    }
+
+    // Exibe o total de pares formados
+    console.log("Pares:", pares);
+    </script>
+  
+</body>
+</html>

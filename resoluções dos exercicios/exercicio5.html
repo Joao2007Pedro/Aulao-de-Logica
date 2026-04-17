@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercicio 5</title>
+</head>
+<body>
+    <script>
+      // EXERCÍCIO 5: Encontrar a maior alternância entre dois números
+      // Este programa testa todos os pares possíveis de números e conta
+      // quantas vezes eles alternam na sequência (A-B-A-B... é contado como 4)
+      // O resultado é o máximo de alternâncias encontradas
+
+      // Lê a quantidade de números que o usuário irá inserir
+      let n = Number(prompt("Quantidade de números:"));
+
+      let vetor = [];  // Array para armazenar os números da sequência
+
+      // Primeiro loop: Lê N números do usuário e armazena no vetor
+      for (let i = 0; i < n; i++) {
+        vetor.push(Number(prompt("Digite um número:")));
+      }
+
+      let max = 1;  // Inicializa o máximo de alternâncias com 1
+
+      // Segundo loop: Testa todos os pares possíveis de índices (i, j)
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+
+          // Obtém os valores dos números nos índices i e j
+          let a = vetor[i];  // Primeiro número do par
+          let b = vetor[j];  // Segundo número do par
+
+          let ultimo = -1;   // Armazena o último número encontrado (para detectar alternância)
+          let count = 0;     // Contador de alternâncias
+
+          // Terceiro loop: Percorre toda a sequência procurando pelos números a e b
+          for (let k = 0; k < n; k++) {
+            // Verifica se o número atual é igual a 'a' ou 'b'
+            if (vetor[k] === a || vetor[k] === b) {
+
+              // Verifica se é diferente do último número encontrado (houve alternância)
+              if (vetor[k] !== ultimo) {
+                count++;      // Incrementa o contador de alternâncias
+                ultimo = vetor[k];  // Atualiza o último número encontrado
+              }
+            }
+          }
+
+          // Se encontrou mais alternâncias que o máximo anterior, atualiza
+          if (count > max) {
+            max = count;
+          }
+        }
+      }
+
+      // Exibe o resultado: máximo de alternâncias encontrado
+    console.log(max);
+  </script>
+</body>
+</html>
+  

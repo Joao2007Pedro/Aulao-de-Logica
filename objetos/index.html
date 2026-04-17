@@ -1,0 +1,31 @@
+<!-- Objetos são coleções de propriedades, e uma propriedade é uma associação entre um nome (ou chave) e um valor. -->
+<!-- O valor de uma propriedade pode ser uma função, o que é então considerado um método do objeto. -->
+<script>
+    // 1) Objeto sem function
+    const aluno = {
+        nome: "Flavio",
+        idade: 18,
+        curso: "TI"
+    };
+
+    console.log("Objeto sem function:", aluno);
+    console.log("Nome do aluno:", aluno.nome);
+
+    // 2) Objeto com function (método)
+    const pessoa = {
+        nome: "Maria",
+        idade: 22,
+        apresentar: function() {
+            console.log("Meu nome é " + this.nome + " e tenho " + this.idade + " anos.");
+        }
+    };
+
+    pessoa.apresentar();
+
+    // 3) Alterando valores de um objeto
+    aluno.idade = 19;
+    aluno.curso = "Desenvolvimento Web";
+
+    console.log("Objeto apos alterar valores:", aluno);
+    
+</script>

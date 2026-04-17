@@ -1,0 +1,29 @@
+<!-- Function é um bloco de código que pode ser reutilizado. Ele é definido usando a palavra-chave function, seguida por um nome, parênteses e chaves. 
+Dentro das chaves, você pode colocar o código que deseja executar quando a função for chamada. 
+As funções podem receber parâmetros, que são valores passados para a função quando ela é chamada, e podem retornar um valor usando a palavra-chave return. -->
+<script>
+    // 1) Função básica (sem parâmetro)
+    function saudacaoBasica() {
+        console.log("Olá! Esta é uma função básica.");
+    }
+
+    // 2) Função com parâmetro
+    function saudacaoComNome(nome) {
+        console.log("Olá, " + nome + "!");
+    }
+
+    // 3) Função com return
+    function multiplicar(a, b) {
+        return a * b;
+    }
+
+    // 4) Arrow function
+    const soma = (a, b) => a + b;
+
+    // Chamando as funções
+    saudacaoBasica();
+    saudacaoComNome("Maria");
+    console.log("Resultado da multiplicação:", multiplicar(4, 5));
+    console.log("Resultado da soma (arrow):", soma(3, 5));
+
+</script>

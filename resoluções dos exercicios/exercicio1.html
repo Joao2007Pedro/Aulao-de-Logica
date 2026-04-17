@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 1</title>
+</head>
+<body>
+    <script>
+        // EXERCÍCIO 1: Buscar um número em um vetor e retornar quantidade e índices
+        // Este programa procura quantas vezes um número X aparece em um vetor de 10 elementos
+        // e exibe todos os índices onde o número foi encontrado
+
+        let vetor = [];  // Declara um array vazio para armazenar os 10 números
+
+        // Primeiro loop: Lendo 10 números do usuário e armazenando no vetor
+        for (let i = 0; i < 10; i++) {
+        vetor[i] = Number(prompt("Digite um número:"));
+        }
+
+        // Lê o valor X que será procurado no vetor
+        let x = Number(prompt("Digite o valor de X:"));
+
+        // Inicializa o contador de ocorrências com zero
+        let quantidade = 0;
+
+        // Segundo loop: Percorre o vetor procurando pelo número X
+        for (let i = 0; i < 10; i++) {
+        // Se encontrar o número X, incrementa o contador
+        if (vetor[i] === x) {
+            quantidade++;
+        }
+        }
+
+        // Seção de saída: verifica se o número foi encontrado
+        if (quantidade > 0) {
+        // Se encontrou, exibe a quantidade de vezes que aparece
+        console.log("Quantidade:", quantidade);
+
+        // Terceiro loop: exibe todos os índices onde o número X foi encontrado
+        for (let i = 0; i < 10; i++) {
+            if (vetor[i] === x) {
+            console.log("Índice:", i);
+            }
+        }
+        } else {
+        // Se não encontrou, exibe mensagem
+        console.log("Mia x");
+        }
+</script>
+    
+</body>
+</html>

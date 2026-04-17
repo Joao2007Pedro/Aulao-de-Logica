@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 3</title>
+</head>
+<body>
+    <script>
+    // EXERCÍCIO 4: Contar figurinhas que faltam
+    // Este programa determina quantas figurinhas carimbadas não foram compradas
+    // Compara uma lista de figurinhas desejadas (carimbadas) com as que foram compradas
+    
+    // Leitura dos parâmetros de entrada
+    // entrada1[0] = N (não usado), entrada1[1] = C (quantidade carimbadas), entrada1[2] = M (quantidade compradas)
+    let entrada1 = prompt("Digite N C M:").split(" ");
+    let C = Number(entrada1[1]);  // Número de figurinhas carimbadas (desejadas)
+    let M = Number(entrada1[2]);  // Número de figurinhas compradas
+    
+    // Lê as figurinhas carimbadas (as que queremos ter) e armazena em um array
+    let carimbadas = prompt("Digite as figurinhas carimbadas:").split(" ");
+    
+    // Lê as figurinhas compradas e armazena em um array
+    let compradas = prompt("Digite as figurinhas compradas:").split(" ");
+    
+    // Inicializa o contador de figurinhas que faltam
+    let faltam = 0;
+    
+    // Primeiro loop: Percorre cada figurinha carimbada (desejada)
+    for (let i = 0; i < C; i++) {
+      let tem = false;  // Flag para indicar se a figurinha foi encontrada nas compradas
+    
+      // Segundo loop: Procura pela figurinha carimbada[i] nas figurinhas compradas
+      for (let j = 0; j < M; j++) {
+        if (carimbadas[i] == compradas[j]) {
+          tem = true;  // Encontrou a figurinha
+          break;       // Sai do loop interno pois já encontrou
+        }
+      }
+    
+      // Se a figurinha carimbada não foi encontrada nas compradas, incrementa o contador
+      if (tem === false) {
+        faltam++;
+      }
+    }
+    
+    // Exibe o resultado: total de figurinhas que faltam
+    console.log(faltam);
+</script>
+    
+</body>
+</html>

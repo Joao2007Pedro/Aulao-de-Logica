@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 2</title>
+</head>
+<body>
+    <script>
+        // EXERCÍCIO 2: Implementar uma pilha com operação especial e calcular soma
+        // Este programa simula uma pilha (stack) onde:
+        // - Se o número é 0, remove o último elemento adicionado (pop)
+        // - Se o número é diferente de 0, adiciona à pilha (push)
+        // Ao final, calcula e exibe a soma de todos os elementos restantes
+
+        // Lê a quantidade de operações que o usuário deseja fazer
+        let n = Number(prompt("Quantos números?"));
+
+        // Inicializa a pilha como um array vazio
+        let pilha = [];
+
+        // Loop: Processa n operações de entrada
+        for (let i = 0; i < n; i++) {
+        // Lê um número do usuário
+        let num = Number(prompt("Digite um número:"));
+
+        // Se o número é 0, remove o último elemento da pilha (operação pop)
+        if (num === 0) {
+            if (pilha.length > 0) {
+            pilha.pop();  // Remove o elemento do topo da pilha
+            }
+        } else {
+            // Se o número é diferente de 0, adiciona à pilha (operação push)
+            pilha.push(num);
+        }
+        }
+
+        // Inicializa variável para armazenar a soma
+        let soma = 0;
+
+        // Loop: Percorre todos os elementos restantes na pilha
+        for (let i = 0; i < pilha.length; i++) {
+        // Soma todos os valores presentes na pilha
+        soma += pilha[i];
+        }
+
+        // Exibe o resultado da soma
+        console.log("Soma:", soma);
+        </script>
+    
+</body>
+</html>
